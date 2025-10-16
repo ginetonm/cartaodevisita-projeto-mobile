@@ -1,4 +1,4 @@
-package com.example.meucartaodevisitasdigital
+package com.example.meucartaodevisitasdigitalsegundafase
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -30,13 +30,17 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.compose.rememberNavController
+import com.example.meucartaodevisitasdigital.R
 import com.example.meucartaodevisitasdigital.ui.theme.MeuCartaodeVisitasDigitalTheme
+import com.example.meucartaodevisitasdigitalsegundafase.ui.navigation.AppNavGraph
 
 
 class MainActivity : ComponentActivity() {
@@ -45,7 +49,8 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent {
             MeuCartaodeVisitasDigitalTheme {
-                BusinessCard("Gíneton Heber Mota Moura")
+                val navController = rememberNavController()
+                AppNavGraph(navController = navController)
             }
         }
     }
@@ -63,7 +68,7 @@ fun BusinessCard(name: String) {
                 horizontalAlignment = Alignment.Start
             ) {
                 Image(
-                    painter = painterResource(id = R.drawable.profile),
+                    painter = painterResource(id = R.drawable.profile_photo),
                     contentDescription = "Avatar",
                     modifier = Modifier
                         .size(128.dp)
@@ -146,7 +151,7 @@ fun BusinessCard(name: String) {
 }
 
 @Composable
-fun ContactRow(icon: androidx.compose.ui.graphics.vector.ImageVector, contactText: String) {
+fun ContactRow(icon: ImageVector, contactText: String) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth()
@@ -171,3 +176,4 @@ fun BusinessCardPreview() {
         BusinessCard("Gíneton Heber Mota Moura")
     }
 }
+
